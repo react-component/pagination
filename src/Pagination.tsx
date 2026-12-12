@@ -225,9 +225,7 @@ const Pagination: React.FC<PaginationProps> = (props) => {
         newPage = 1;
       }
 
-      if (newPage !== internalInputVal) {
-        setInternalInputVal(newPage);
-      }
+      setInternalInputVal(currentProp === undefined ? newPage : current);
 
       setCurrent(newPage);
       onChange?.(newPage, pageSize);

@@ -284,9 +284,9 @@ describe('Other props', () => {
     expect(item).toHaveClass('custom-test');
     expect(prev).toHaveClass('custom-test');
     expect(next).toHaveClass('custom-test');
-    expect(item).toHaveStyle('color: red');
-    expect(prev).toHaveStyle('color: red');
-    expect(next).toHaveStyle('color: red');
+    expect(item).toHaveStyle('color: rgb(255, 0, 0)');
+    expect(prev).toHaveStyle('color: rgb(255, 0, 0)');
+    expect(next).toHaveStyle('color: rgb(255, 0, 0)');
   });
   it('should have 5 items when there are 3 pages and current page is 2', () => {
     const { container } = render(

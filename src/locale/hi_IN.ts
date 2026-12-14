@@ -3,7 +3,7 @@ import type { PaginationLocale } from '../interface';
 const locale: PaginationLocale = {
   // Options
   items_per_page: '/ पृष्ठ',
-  jump_to: 'इस पर चलें',
+  jump_to: 'इस पर जाएं',
   jump_to_confirm: 'पुष्टि करें',
   page: '',
 
@@ -13,8 +13,8 @@ const locale: PaginationLocale = {
   prev_5: 'पिछले 5 पृष्ठ',
   next_5: 'अगले 5 पृष्ठ',
   prev_3: 'पिछले 3 पृष्ठ',
-  next_3: 'अगले 3 पेज',
-  page_size: 'Page Size',
+  next_3: 'अगले 3 पृष्ठ',
+  page_size: 'पृष्ठ आकार',
 };
 
 export default locale;

@@ -25,6 +25,20 @@ describe('simple Pagination', () => {
     wrapper.unmount();
   });
 
+  it('restores the first page without notifying onChange when zero is entered', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <Pagination simple total={25} onChange={onChange} />,
+    );
+    const input = container.querySelector('.rc-pagination-simple input');
+
+    fireEvent.change(input, { target: { value: '0' } });
+    fireEvent.blur(input);
+
+    expect(input).toHaveValue('1');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('input change value will emit onChange when input blur', () => {
     const onChange = jest.fn();
     const { container } = render(

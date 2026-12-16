@@ -155,7 +155,7 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   }
 
   function isValid(page: number) {
-    return isInteger(page) && page !== current && isInteger(total) && total > 0;
+    return isInteger(page) && isInteger(total) && total > 0;
   }
 
   const shouldDisplayQuickJumper = total > pageSize ? showQuickJumper : false;
@@ -227,6 +227,10 @@ const Pagination: React.FC<PaginationProps> = (props) => {
 
       if (newPage !== internalInputVal) {
         setInternalInputVal(newPage);
+      }
+
+      if (newPage === current) {
+        return current;
       }
 
       setCurrent(newPage);

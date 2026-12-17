@@ -36,9 +36,11 @@ npm install @rc-component/pagination
 import Pagination from '@rc-component/pagination';
 import '@rc-component/pagination/assets/index.css';
 export default () => (
-  <Pagination defaultCurrent={1} total={120} showSizeChanger showQuickJumper />
+  <Pagination defaultCurrent={1} total={120} showQuickJumper />
 );
 ```
+
+To show the page-size selector, provide a `sizeChangerRender` callback as well as enabling `showSizeChanger`. See the [page-size selector example](docs/examples/showSizeChanger.tsx).
 
 ```tsx | pure
 import Pagination from '@rc-component/pagination';

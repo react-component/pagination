@@ -36,9 +36,11 @@ npm install @rc-component/pagination
 import Pagination from '@rc-component/pagination';
 import '@rc-component/pagination/assets/index.css';
 export default () => (
-  <Pagination defaultCurrent={1} total={120} showSizeChanger showQuickJumper />
+  <Pagination defaultCurrent={1} total={120} showQuickJumper />
 );
 ```
+
+要显示每页条数选择器，除了启用 `showSizeChanger`，还需要提供 `sizeChangerRender` 回调。请参阅[每页条数选择器示例](docs/examples/showSizeChanger.tsx)。
 
 ```tsx | pure
 import Pagination from '@rc-component/pagination';
@@ -71,6 +73,7 @@ npm start
 | 参数                         | 类型                                                                          | 默认值                                 | 说明                                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | align                        | `'start' \| 'center' \| 'end'`                                                | -                                      | 对齐分页项目。                                                                                                |
+| buildOptionText              | `(value: number \| string) => string`                                         | `${value} ${locale.items_per_page}`    | 定制尺寸变换器选项的文案。                                                                                    |
 | className                    | `string`                                                                      | -                                      | 根元素的 className。                                                                                          |
 | classNames                   | `Partial<Record<'item', string>>`                                             | -                                      | 语义 className。                                                                                              |
 | current                      | `number`                                                                      | -                                      | 控制当前页面。                                                                                                |
@@ -92,11 +95,11 @@ npm start
 | showLessItems                | `boolean`                                                                     | `false`                                | 显示较少的页面项目。                                                                                          |
 | showPrevNextJumpers          | `boolean`                                                                     | `true`                                 | 显示上一个和下一个跳线。                                                                                      |
 | showQuickJumper              | `boolean \| object`                                                           | `false`                                | 显示快速跳页。                                                                                                |
-| showSizeChanger              | `boolean`                                                                     | `total > totalBoundaryShowSizeChanger` | 显示页面大小更改器。                                                                                          |
+| showSizeChanger              | `boolean`                                                                     | `total > totalBoundaryShowSizeChanger` | 显示页面大小更改器。需要提供 `sizeChangerRender`，否则不会渲染。                                              |
 | showTitle                    | `boolean`                                                                     | `true`                                 | 在页面项目上显示标题。                                                                                        |
 | showTotal                    | `(total, range) => ReactNode`                                                 | -                                      | 渲染总文本。                                                                                                  |
 | simple                       | `boolean \| { readOnly?: boolean }`                                           | `false`                                | 使用简洁分页器。                                                                                              |
-| sizeChangerRender            | `SizeChangerRender`                                                           | -                                      | 定制尺寸变换器。                                                                                              |
+| sizeChangerRender            | `SizeChangerRender`                                                           | -                                      | 定制尺寸变换器。需要配合 `showSizeChanger` 使用才会渲染。                                                     |
 | style                        | `React.CSSProperties`                                                         | -                                      | 根内联样式。                                                                                                  |
 | styles                       | `Partial<Record<'item', CSSProperties>>`                                      | -                                      | 语义化样式。                                                                                                  |
 | total                        | `number`                                                                      | `0`                                    | 项目总数。                                                                                                    |

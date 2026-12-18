@@ -1,4 +1,4 @@
-import { KeyCode } from '@rc-component/util';
+import { KeyCode, warning } from '@rc-component/util';
 import React from 'react';
 import type { PaginationLocale } from './interface';
 
@@ -108,6 +108,13 @@ const Options: React.FC<OptionsProps> = (props) => {
   };
   // ============== cls ==============
   const prefixCls = `${rootPrefixCls}-options`;
+
+  if (process.env.NODE_ENV !== 'production') {
+    warning(
+      !showSizeChanger || !!sizeChangerRender,
+      '`showSizeChanger` is enabled on a Pagination component without a `sizeChangerRender` callback. The page-size selector will not be rendered.',
+    );
+  }
 
   // ============== render ==============
 

@@ -69,6 +69,7 @@ const Pagination: React.FC<PaginationProps> = (props) => {
     showSizeChanger = total > totalBoundaryShowSizeChanger,
     sizeChangerRender,
     pageSizeOptions,
+    buildOptionText,
 
     // render
     itemRender = defaultItemRender,
@@ -648,6 +649,7 @@ const Pagination: React.FC<PaginationProps> = (props) => {
         goButton={gotoButton}
         showSizeChanger={showSizeChanger}
         sizeChangerRender={sizeChangerRender}
+        buildOptionText={buildOptionText}
       />
     </ul>
   );

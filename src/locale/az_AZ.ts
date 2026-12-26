@@ -14,7 +14,7 @@ const locale: PaginationLocale = {
   next_5: 'Növbəti 5 Səhifə',
   prev_3: 'Əvvəlki 3 Səhifə',
   next_3: 'Növbəti 3 Səhifə',
-  page_size: 'Page Size',
+  page_size: 'Səhifə ölçüsü',
 };
 
 export default locale;

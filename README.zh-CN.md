@@ -36,9 +36,11 @@ npm install @rc-component/pagination
 import Pagination from '@rc-component/pagination';
 import '@rc-component/pagination/assets/index.css';
 export default () => (
-  <Pagination defaultCurrent={1} total={120} showSizeChanger showQuickJumper />
+  <Pagination defaultCurrent={1} total={120} showQuickJumper />
 );
 ```
+
+要显示每页条数选择器，除了启用 `showSizeChanger`，还需要提供 `sizeChangerRender` 回调。请参阅[每页条数选择器示例](docs/examples/showSizeChanger.tsx)。
 
 ```tsx | pure
 import Pagination from '@rc-component/pagination';

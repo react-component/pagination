@@ -4,6 +4,7 @@ const locale: PaginationLocale = {
   // Options
   items_per_page: '/ strani',
   jump_to: 'Idi na',
+  jump_to_confirm: 'Idi',
   page: '',
 
   // Pagination

@@ -4,6 +4,7 @@ const locale: PaginationLocale = {
   // Options
   items_per_page: '/ side',
   jump_to: 'Gå til side',
+  jump_to_confirm: 'Gå',
   page: 'Side',
 
   // Pagination

@@ -1,11 +1,54 @@
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { resetWarned } from '@rc-component/util';
 import Select from '@rc-component/select';
 import Pagination from '../src';
 import { sizeChangerRender } from './commonUtil';
 
 describe('Pagination with sizer', () => {
+  it('should use buildOptionText for the option labels', () => {
+    const { container, getByRole } = render(
+      <Pagination
+        total={500}
+        showSizeChanger
+        sizeChangerRender={sizeChangerRender}
+        buildOptionText={(value) => `${value} per page`}
+      />,
+    );
+    fireEvent.mouseDown(getByRole('combobox'));
+    expect(container.querySelector('.rc-select-item')).toHaveTextContent(
+      '10 per page',
+    );
+  });
+
+  it('should warn when showSizeChanger has no sizeChangerRender', () => {
+    resetWarned();
+    const warnSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    render(<Pagination total={500} showSizeChanger />);
+    expect(warnSpy).toHaveBeenCalledWith(
+      'Warning: `showSizeChanger` is enabled on a Pagination component without a `sizeChangerRender` callback. The page-size selector will not be rendered.',
+    );
+    warnSpy.mockRestore();
+  });
+
+  it('should not warn when the size changer is disabled or has a renderer', () => {
+    resetWarned();
+    const warnSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const { rerender } = render(
+      <Pagination total={500} showSizeChanger={false} />,
+    );
+    rerender(
+      <Pagination
+        total={500}
+        showSizeChanger
+        sizeChangerRender={sizeChangerRender}
+      />,
+    );
+    expect(warnSpy).not.toHaveBeenCalled();
+    warnSpy.mockRestore();
+  });
+
   it('should merge custom pageSize to pageSizeOptions', () => {
     const { container, getByRole } = render(
       <Pagination

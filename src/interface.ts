@@ -27,6 +27,7 @@ export interface PaginationData {
   selectPrefixCls: string;
   prefixCls: string;
   pageSizeOptions: number[];
+  buildOptionText?: (value: number | string) => string;
 
   current: number;
   defaultCurrent: number;

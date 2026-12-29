@@ -4,6 +4,7 @@ const locale: PaginationLocale = {
   // Options
   items_per_page: '/ страни',
   jump_to: 'Иди на',
+  jump_to_confirm: 'Иди',
   page: '',
 
   // Pagination

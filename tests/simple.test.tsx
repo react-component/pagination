@@ -61,6 +61,27 @@ describe('simple Pagination', () => {
     expect(input).toHaveValue('1');
   });
 
+  it('reflects the controlled page when the parent rejects a change', () => {
+    const onChange = jest.fn();
+    const { container, rerender } = render(
+      <Pagination simple current={1} total={50} onChange={onChange} />,
+    );
+    const input = container.querySelector('.rc-pagination-simple input');
+
+    fireEvent.click(container.querySelector('.rc-pagination-next button'));
+    expect(onChange).toHaveBeenLastCalledWith(2, 10);
+    expect(input).toHaveValue('1');
+
+    fireEvent.change(input, { target: { value: '3' } });
+    expect(input).toHaveValue('3');
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenLastCalledWith(3, 10);
+    expect(input).toHaveValue('1');
+
+    rerender(<Pagination simple current={3} total={50} onChange={onChange} />);
+    expect(input).toHaveValue('3');
+  });
+
   it('default current page is 1', () => {
     expect(
       wrapper.container.querySelector('.rc-pagination-simple-pager'),

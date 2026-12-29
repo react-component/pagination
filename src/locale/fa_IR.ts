@@ -5,7 +5,7 @@ const locale: PaginationLocale = {
   items_per_page: '/ صفحه',
   jump_to: 'برو به',
   jump_to_confirm: 'تایید',
-  page: '',
+  page: 'صفحه',
 
   // Pagination
   prev_page: 'صفحه قبلی',

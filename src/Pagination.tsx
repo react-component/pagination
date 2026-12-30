@@ -200,6 +200,10 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   }
 
   function changePageSize(size: number) {
+    if (disabled) {
+      return;
+    }
+
     const preservedPage = Math.floor(((current - 1) * pageSize) / size) + 1;
     const newCurrent = calculatePage(size, pageSize, total);
     const recommendPage =

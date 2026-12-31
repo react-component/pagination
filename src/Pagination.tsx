@@ -144,8 +144,10 @@ const Pagination: React.FC<PaginationProps> = (props) => {
     let value: number;
     if (inputValue === '') {
       value = inputValue;
-    } else if (!isInteger(inputValue)) {
+    } else if (Number.isNaN(Number(inputValue))) {
       value = internalInputVal;
+    } else if (!isInteger(inputValue)) {
+      value = current;
     } else if (inputValue >= allPages) {
       value = allPages;
     } else {

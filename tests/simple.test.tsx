@@ -212,13 +212,19 @@ describe('simple Pagination', () => {
     ).toHaveAttribute('title', '5/10');
   });
 
-  it.each(['1.5', '10.5'])('ignores fractional page %s on blur', (value) => {
+  it.each([
+    ['5', '1.5'],
+    ['5', '10.5'],
+    ['', '1.5'],
+    ['3', '1.5'],
+  ])('ignores fractional input (%s to %s)', (draft, value) => {
     const onChange = jest.fn();
     const { container } = render(
       <Pagination simple defaultCurrent={5} total={100} onChange={onChange} />,
     );
     const input = container.querySelector('.rc-pagination-simple input');
 
+    fireEvent.change(input, { target: { value: draft } });
     fireEvent.change(input, { target: { value } });
     fireEvent.blur(input);
 

@@ -212,6 +212,20 @@ describe('simple Pagination', () => {
     ).toHaveAttribute('title', '5/10');
   });
 
+  it.each(['1.5', '10.5'])('ignores fractional page %s on blur', (value) => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <Pagination simple defaultCurrent={5} total={100} onChange={onChange} />,
+    );
+    const input = container.querySelector('.rc-pagination-simple input');
+
+    fireEvent.change(input, { target: { value } });
+    fireEvent.blur(input);
+
+    expect(input).toHaveValue('5');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('gotoButton should work', () => {
     const { container } = render(
       <Pagination simple total={25} showQuickJumper={{ goButton: true }} />,

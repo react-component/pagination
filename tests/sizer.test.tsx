@@ -2,10 +2,27 @@ import React from 'react';
 import { render, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Select from '@rc-component/select';
+import ControlledSize from '../docs/examples/controlledSize';
 import Pagination from '../src';
 import { sizeChangerRender } from './commonUtil';
 
 describe('Pagination with sizer', () => {
+  it('keeps the first visible result across size changes in the controlled example', () => {
+    const { getByRole, getByText } = render(<ControlledSize />);
+    const select = getByRole('combobox');
+
+    expect(getByText('61–70 of 137 results')).toBeInTheDocument();
+    fireEvent.change(select, { target: { value: '25' } });
+    expect(getByText('51–75 of 137 results')).toBeInTheDocument();
+
+    fireEvent.click(getByText('6'));
+    expect(getByText('126–137 of 137 results')).toBeInTheDocument();
+    fireEvent.change(select, { target: { value: '50' } });
+    expect(getByText('101–137 of 137 results')).toBeInTheDocument();
+    fireEvent.change(select, { target: { value: '10' } });
+    expect(getByText('101–110 of 137 results')).toBeInTheDocument();
+  });
+
   it('ignores custom size changes while pagination is disabled', () => {
     const onChange = jest.fn();
     const onShowSizeChange = jest.fn();

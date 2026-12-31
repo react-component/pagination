@@ -1246,6 +1246,161 @@ exports[`Example controlled 1`] = `
 </div>
 `;
 
+exports[`Example controlledSize 1`] = `
+<div>
+  <ul
+    class="rc-pagination"
+  >
+    <li
+      class="rc-pagination-total-text"
+    >
+      <span
+        aria-live="polite"
+      >
+        61–70 of 137 results
+      </span>
+    </li>
+    <li
+      class="rc-pagination-prev"
+    >
+      <button
+        aria-label="上一页"
+        class="rc-pagination-item-link"
+        role="button"
+        tabindex="0"
+        title="上一页"
+        type="button"
+      />
+    </li>
+    <li
+      class="rc-pagination-item rc-pagination-item-1"
+      title="1"
+    >
+      <a
+        aria-label="页 1"
+        rel="nofollow"
+        role="button"
+        tabindex="0"
+      >
+        1
+      </a>
+    </li>
+    <li
+      class="rc-pagination-jump-prev"
+    >
+      <button
+        aria-label="向前 5 页"
+        class="rc-pagination-item-link"
+        role="button"
+        tabindex="0"
+        title="向前 5 页"
+        type="button"
+      />
+    </li>
+    <li
+      class="rc-pagination-item rc-pagination-item-6 rc-pagination-item-after-jump-prev"
+      title="6"
+    >
+      <a
+        aria-label="页 6"
+        rel="nofollow"
+        role="button"
+        tabindex="0"
+      >
+        6
+      </a>
+    </li>
+    <li
+      class="rc-pagination-item rc-pagination-item-7 rc-pagination-item-active"
+      title="7"
+    >
+      <a
+        aria-current="page"
+        aria-label="页 7"
+        rel="nofollow"
+        role="button"
+        tabindex="0"
+      >
+        7
+      </a>
+    </li>
+    <li
+      class="rc-pagination-item rc-pagination-item-8 rc-pagination-item-before-jump-next"
+      title="8"
+    >
+      <a
+        aria-label="页 8"
+        rel="nofollow"
+        role="button"
+        tabindex="0"
+      >
+        8
+      </a>
+    </li>
+    <li
+      class="rc-pagination-jump-next"
+    >
+      <button
+        aria-label="向后 5 页"
+        class="rc-pagination-item-link"
+        role="button"
+        tabindex="0"
+        title="向后 5 页"
+        type="button"
+      />
+    </li>
+    <li
+      class="rc-pagination-item rc-pagination-item-14"
+      title="14"
+    >
+      <a
+        aria-label="页 14"
+        rel="nofollow"
+        role="button"
+        tabindex="0"
+      >
+        14
+      </a>
+    </li>
+    <li
+      class="rc-pagination-next"
+    >
+      <button
+        aria-label="下一页"
+        class="rc-pagination-item-link"
+        role="button"
+        tabindex="0"
+        title="下一页"
+        type="button"
+      />
+    </li>
+    <li
+      class="rc-pagination-options"
+    >
+      <select
+        aria-label="页码"
+      >
+        <option
+          value="10"
+        >
+          10 条/页
+        </option>
+        <option
+          value="25"
+        >
+          25 条/页
+        </option>
+        <option
+          value="50"
+        >
+          50 条/页
+        </option>
+      </select>
+    </li>
+  </ul>
+</div>
+`;
+
 exports[`Example itemRender 1`] = `
 <div>
   <ul

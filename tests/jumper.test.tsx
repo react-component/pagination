@@ -24,6 +24,26 @@ describe('Pagination with jumper', () => {
     onChange.mockReset();
   });
 
+  it.each([
+    [1, '0'],
+    [100, '101'],
+  ])(
+    'skips onChange when a jump clamps to the current page %i',
+    (page, value) => {
+      const input = $$('.rc-pagination-options-quick-jumper input');
+      fireEvent.change(input, { target: { value: String(page) } });
+      fireEvent.keyUp(input, { key: 'Enter', keyCode: 13, which: 13 });
+      expect(onChange).toHaveBeenCalledWith(page, 10);
+      onChange.mockClear();
+
+      fireEvent.change(input, { target: { value } });
+      fireEvent.keyUp(input, { key: 'Enter', keyCode: 13, which: 13 });
+
+      expect(input).toHaveValue('');
+      expect(onChange).not.toHaveBeenCalled();
+    },
+  );
+
   it('when input less than 1', () => {
     const quickJumper = $$('.rc-pagination-options-quick-jumper');
     expect(quickJumper).toBeTruthy();

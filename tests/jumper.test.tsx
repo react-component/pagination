@@ -1,5 +1,6 @@
 import type { RenderResult } from '@testing-library/react';
 import { render, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import Pagination from '../src';
 import * as React from 'react';
 
@@ -43,6 +44,36 @@ describe('Pagination with jumper', () => {
     expect($$('.rc-pagination-item-active')).toHaveTextContent('10');
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ['prev', 9],
+    ['next', 11],
+    ['jump-prev', 5],
+    ['jump-next', 15],
+  ] as const)(
+    'discards pending input when clicking a custom %s control',
+    async (type, page) => {
+      const user = userEvent.setup();
+      wrapper.rerender(
+        <Pagination
+          defaultCurrent={10}
+          total={1000}
+          showQuickJumper
+          onChange={onChange}
+          itemRender={(_, itemType, node) =>
+            itemType === type ? <button type="button">{type}</button> : node
+          }
+        />,
+      );
+      const input = $$('.rc-pagination-options-quick-jumper input');
+      await user.type(input, '30');
+      await user.click(wrapper.getByText(type));
+
+      expect(input).toHaveValue('');
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith(page, 10);
+    },
+  );
 
   it('should not jumper when click pre/next button', () => {
     const quickJumper = $$('.rc-pagination-options-quick-jumper');

@@ -74,7 +74,9 @@ const Options: React.FC<OptionsProps> = (props) => {
     if (
       e.relatedTarget &&
       e.relatedTarget.closest(
-        `.${rootPrefixCls}-item-link, .${rootPrefixCls}-item`,
+        `.${rootPrefixCls}-item-link, .${rootPrefixCls}-item, ` +
+          `.${rootPrefixCls}-prev, .${rootPrefixCls}-next, ` +
+          `.${rootPrefixCls}-jump-prev, .${rootPrefixCls}-jump-next`,
       )
     ) {
       return;

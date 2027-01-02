@@ -71,13 +71,16 @@ const Options: React.FC<OptionsProps> = (props) => {
       return;
     }
     setGoInputText('');
-    if (
-      e.relatedTarget &&
-      e.relatedTarget.closest(
-        `.${rootPrefixCls}-item-link, .${rootPrefixCls}-item`,
-      )
-    ) {
-      return;
+    // Match literal class names even when the prefix contains CSS punctuation.
+    let target = e.relatedTarget;
+    while (target?.classList) {
+      if (
+        target.classList.contains(`${rootPrefixCls}-item-link`) ||
+        target.classList.contains(`${rootPrefixCls}-item`)
+      ) {
+        return;
+      }
+      target = target.parentElement;
     }
     quickGo?.(getValidValue);
   };

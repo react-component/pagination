@@ -70,6 +70,28 @@ describe('Pagination with jumper', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it('discards the draft when a page has a dotted class prefix', () => {
+    wrapper.rerender(
+      <Pagination
+        prefixCls="app.pages"
+        onChange={onChange}
+        defaultCurrent={10}
+        total={1000}
+        showQuickJumper
+      />,
+    );
+    const input = wrapper.getByRole('textbox');
+    const page = wrapper.getByText('11');
+
+    fireEvent.change(input, { target: { value: '13' } });
+    fireEvent.blur(input, { relatedTarget: page });
+    fireEvent.click(page);
+
+    expect(input).toHaveValue('');
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(11, 10);
+  });
+
   it('should not jump when input empty string', () => {
     const onChangeFn = jest.fn();
     const { container } = render(
